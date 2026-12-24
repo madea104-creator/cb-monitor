@@ -302,7 +302,7 @@ function render(){
       <td class="num ${putCls}">${b.put_date||"–"}${d!=null&&d>=0?`<span class="muted"> (${d}天)</span>`:""}</td>
       <td class="num">${b.maturity||"–"}</td></tr>`;
     if(open){
-      const h=b.hist.map(x=>`<tr><td class="num">${x[0]}</td><td class="num">${x[1]==null?"–":x[1].toLocaleString()}</td></tr>`).join("");
+            const h=b.hist.map((x,i,a)=>({d:x[0],v:x[1],p:i?a[i-1][1]:null,first:i===0})).filter(x=>x.first||x.v!==x.p).reverse().map(x=>`<tr><td class="num">${x.d}</td><td class="num">${x.v==null?"–":x.v.toLocaleString()}${x.first?" (起始)":(x.v!=null&&x.p!=null?` (${x.v>x.p?"+":"−"}${Math.abs(x.v-x.p).toLocaleString()})`:"")}</td></tr>`).join("");
       const cv=b.conv_hist.map(x=>`<tr><td class="num">${x.date}</td><td class="num">${fmtP(x.price)}</td><td>${x.kind}</td></tr>`).join("");
       const nextNote=b.conv_next
         ? `<div class="nextreset">↻ 已公告：${b.conv_next.date} 起重設為 ${fmtP(b.conv_next.price)}（${b.conv_next.kind}）</div>` : "";
