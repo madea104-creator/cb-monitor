@@ -249,7 +249,7 @@ footer{max-width:1280px;margin:0 auto 40px;padding:0 24px;font-size:12px;color:v
 const DATA = __DATA__;
 const today = new Date("__TODAY__");
 const fmtA = v => v==null ? "–" : (v/1e8).toFixed(2)+" 億";
-const fmtD = v => v==null ? "–" : (v>0?"+":"−")+(Math.abs(v)/1e6).toFixed(1)+" 百萬";
+const fmtD = v => v==null ? "–" : v===0 ? "0" : (v>0?"+":"−")+(Math.abs(v)/1e6).toFixed(1)+" 百萬";
 const fmtP = v => v==null ? "–" : (v>=100 ? v.toFixed(1) : v.toFixed(2));
 const putDays = s => { if(!s) return null;
   const d=new Date(s.replaceAll("/","-")); return isNaN(d)?null:Math.round((d-today)/864e5); };
