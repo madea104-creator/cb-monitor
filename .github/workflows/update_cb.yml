@@ -25,7 +25,7 @@ jobs:
         run: pip install requests
 
       - name: Fetch daily CB snapshot
-        run: python cb_snapshot_ingest.py --db cb_openapi.db
+        run: for i in 1 2 3 4 5; do python cb_snapshot_ingest.py --db cb_openapi.db && exit 0; echo "第 $i 次失敗，稍後重試"; sleep $((i*60)); done; exit 1
 
       - name: Generate dashboard
         run: python generate_cb_html.py --db cb_openapi.db --out index.html
